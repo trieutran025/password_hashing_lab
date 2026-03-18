@@ -1,0 +1,10 @@
+algorithm,label,parameters,avg_hash_ms,avg_verify_ms,avg_peak_rss_kb,avg_peak_rss_mb
+argon2id,Argon2id 19MiB t2,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",44.183,39.349,20200.0,19.727
+argon2id,Argon2id 46MiB t1,"{""memory_cost"": 47104, ""time_cost"": 1, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",77.004,71.954,47792.0,46.672
+argon2id,Argon2id 9MiB t4,"{""memory_cost"": 9216, ""time_cost"": 4, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",31.882,28.588,9960.0,9.727
+bcrypt,bcrypt 10,"{""rounds"": 10}",72.112,66.935,320.0,0.312
+bcrypt,bcrypt 12,"{""rounds"": 12}",261.966,259.518,320.0,0.312
+bcrypt,bcrypt 14,"{""rounds"": 14}",1032.691,1024.414,320.0,0.312
+pbkdf2,PBKDF2 200k,"{""iterations"": 200000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",57.507,46.25,4876.0,4.762
+pbkdf2,PBKDF2 400k,"{""iterations"": 400000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",101.084,93.567,4876.0,4.762
+pbkdf2,PBKDF2 600k,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",149.308,135.959,4876.0,4.762

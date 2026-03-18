@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Password Hashing Evaluation Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #222; }
+    h1, h2 { color: #0b3d91; }
+    .meta { background: #f5f7fb; padding: 16px; border-radius: 10px; margin-bottom: 20px; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0 28px; }
+    th, td { border: 1px solid #d6dbe4; padding: 10px; text-align: left; }
+    th { background: #eef3ff; }
+    img { max-width: 100%; border: 1px solid #d6dbe4; border-radius: 8px; margin: 12px 0 24px; }
+    .note { font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Password Hashing Evaluation Lab</h1>
+  <div class="meta">
+    <p><strong>Mục tiêu:</strong> minh họa lưu trữ mật khẩu an toàn và so sánh PBKDF2, bcrypt, Argon2id.</p>
+    <p><strong>Đầu ra:</strong> bảng benchmark tổng hợp, biểu đồ trực quan và dữ liệu chi tiết để đưa vào báo cáo khóa luận.</p>
+  </div>
+  <h2>1. Kết quả benchmark mặc định</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>algorithm</th>
+      <th>label</th>
+      <th>parameters</th>
+      <th>avg_hash_ms</th>
+      <th>avg_verify_ms</th>
+      <th>avg_peak_rss_kb</th>
+      <th>avg_hash_length</th>
+      <th>success_rate</th>
+      <th>min_hash_ms</th>
+      <th>max_hash_ms</th>
+      <th>avg_peak_rss_mb</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>argon2id</td>
+      <td>Argon2id</td>
+      <td>{"memory_cost": 19456, "time_cost": 2, "parallelism": 1, "hash_len": 32, "salt_len": 16}</td>
+      <td>38.070</td>
+      <td>35.412</td>
+      <td>20196.0</td>
+      <td>97.0</td>
+      <td>100.0</td>
+      <td>36.213</td>
+      <td>40.987</td>
+      <td>19.723</td>
+    </tr>
+    <tr>
+      <td>pbkdf2</td>
+      <td>PBKDF2-HMAC-SHA256</td>
+      <td>{"iterations": 600000, "hash_name": "sha256", "salt_len": 16, "dklen": 32}</td>
+      <td>163.372</td>
+      <td>148.055</td>
+      <td>4876.0</td>
+      <td>90.0</td>
+      <td>100.0</td>
+      <td>146.429</td>
+      <td>186.594</td>
+      <td>4.762</td>
+    </tr>
+    <tr>
+      <td>bcrypt</td>
+      <td>bcrypt</td>
+      <td>{"rounds": 12}</td>
+      <td>259.971</td>
+      <td>256.500</td>
+      <td>320.0</td>
+      <td>60.0</td>
+      <td>100.0</td>
+      <td>256.994</td>
+      <td>268.346</td>
+      <td>0.312</td>
+    </tr>
+  </tbody>
+</table>
+  <img src="hash_time.png" alt="Biểu đồ thời gian băm" />
+  <img src="verify_time.png" alt="Biểu đồ thời gian xác thực" />
+  <img src="memory_usage.png" alt="Biểu đồ bộ nhớ" />
+  <h2>2. Độ nhạy theo tham số</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>algorithm</th>
+      <th>label</th>
+      <th>parameters</th>
+      <th>avg_hash_ms</th>
+      <th>avg_verify_ms</th>
+      <th>avg_peak_rss_kb</th>
+      <th>avg_peak_rss_mb</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>argon2id</td>
+      <td>Argon2id 19MiB t2</td>
+      <td>{"memory_cost": 19456, "time_cost": 2, "parallelism": 1, "hash_len": 32, "salt_len": 16}</td>
+      <td>41.058</td>
+      <td>38.888</td>
+      <td>20196.0</td>
+      <td>19.723</td>
+    </tr>
+    <tr>
+      <td>argon2id</td>
+      <td>Argon2id 46MiB t1</td>
+      <td>{"memory_cost": 47104, "time_cost": 1, "parallelism": 1, "hash_len": 32, "salt_len": 16}</td>
+      <td>68.941</td>
+      <td>67.898</td>
+      <td>47792.0</td>
+      <td>46.672</td>
+    </tr>
+    <tr>
+      <td>argon2id</td>
+      <td>Argon2id 9MiB t4</td>
+      <td>{"memory_cost": 9216, "time_cost": 4, "parallelism": 1, "hash_len": 32, "salt_len": 16}</td>
+      <td>30.822</td>
+      <td>26.994</td>
+      <td>9956.0</td>
+      <td>9.723</td>
+    </tr>
+    <tr>
+      <td>bcrypt</td>
+      <td>bcrypt 10</td>
+      <td>{"rounds": 10}</td>
+      <td>66.145</td>
+      <td>64.464</td>
+      <td>320.0</td>
+      <td>0.312</td>
+    </tr>
+    <tr>
+      <td>bcrypt</td>
+      <td>bcrypt 12</td>
+      <td>{"rounds": 12}</td>
+      <td>257.874</td>
+      <td>258.310</td>
+      <td>320.0</td>
+      <td>0.312</td>
+    </tr>
+    <tr>
+      <td>bcrypt</td>
+      <td>bcrypt 14</td>
+      <td>{"rounds": 14}</td>
+      <td>1030.900</td>
+      <td>1027.894</td>
+      <td>320.0</td>
+      <td>0.312</td>
+    </tr>
+    <tr>
+      <td>pbkdf2</td>
+      <td>PBKDF2 200k</td>
+      <td>{"iterations": 200000, "hash_name": "sha256", "salt_len": 16, "dklen": 32}</td>
+      <td>54.561</td>
+      <td>46.373</td>
+      <td>4876.0</td>
+      <td>4.762</td>
+    </tr>
+    <tr>
+      <td>pbkdf2</td>
+      <td>PBKDF2 400k</td>
+      <td>{"iterations": 400000, "hash_name": "sha256", "salt_len": 16, "dklen": 32}</td>
+      <td>98.556</td>
+      <td>89.634</td>
+      <td>4876.0</td>
+      <td>4.762</td>
+    </tr>
+    <tr>
+      <td>pbkdf2</td>
+      <td>PBKDF2 600k</td>
+      <td>{"iterations": 600000, "hash_name": "sha256", "salt_len": 16, "dklen": 32}</td>
+      <td>140.022</td>
+      <td>130.849</td>
+      <td>4876.0</td>
+      <td>4.762</td>
+    </tr>
+  </tbody>
+</table>
+  <img src="tuning_hash_time.png" alt="Biểu đồ tuning" />
+  <p class="note">Lưu ý: số liệu phụ thuộc cấu hình phần cứng và thư viện đang dùng. Vì vậy kết quả được xem là số liệu minh họa cho mô hình thực nghiệm.</p>
+</body>
+</html>

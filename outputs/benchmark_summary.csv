@@ -1,0 +1,4 @@
+algorithm,label,parameters,avg_hash_ms,avg_verify_ms,avg_peak_rss_kb,avg_hash_length,success_rate,min_hash_ms,max_hash_ms,avg_peak_rss_mb
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",41.044,37.932,20200.0,97.0,100.0,35.143,46.607,19.727
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",146.661,132.37,4876.0,90.0,100.0,141.754,161.617,4.762
+bcrypt,bcrypt,"{""rounds"": 12}",260.34,256.442,320.0,60.0,100.0,259.323,261.655,0.312

@@ -1,0 +1,31 @@
+algorithm,label,parameters,password_label,password_length,repetition,hash_ms,verify_ms,peak_rss_kb,hash_length,verified
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",short_basic,8,1,155.713,146.639,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",short_basic,8,2,168.785,146.714,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",medium_mix,16,1,170.061,161.404,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",medium_mix,16,2,168.668,157.321,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",long_phrase,30,1,174.989,139.518,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",long_phrase,30,2,152.738,167.327,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",longer_random,31,1,153.603,151.443,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",longer_random,31,2,186.594,144.491,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",near_bcrypt_limit,35,1,156.139,134.592,4876,90,True
+pbkdf2,PBKDF2-HMAC-SHA256,"{""iterations"": 600000, ""hash_name"": ""sha256"", ""salt_len"": 16, ""dklen"": 32}",near_bcrypt_limit,35,2,146.429,131.102,4876,90,True
+bcrypt,bcrypt,"{""rounds"": 12}",short_basic,8,1,257.706,257.94,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",short_basic,8,2,258.673,257.794,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",medium_mix,16,1,258.939,256.474,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",medium_mix,16,2,256.994,256.155,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",long_phrase,30,1,262.218,258.345,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",long_phrase,30,2,260.18,254.123,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",longer_random,31,1,258.553,255.63,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",longer_random,31,2,268.346,255.149,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",near_bcrypt_limit,35,1,259.59,257.879,320,60,True
+bcrypt,bcrypt,"{""rounds"": 12}",near_bcrypt_limit,35,2,258.507,255.516,320,60,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",short_basic,8,1,37.785,35.15,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",short_basic,8,2,37.974,34.619,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",medium_mix,16,1,36.213,33.621,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",medium_mix,16,2,39.492,37.717,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",long_phrase,30,1,37.728,34.371,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",long_phrase,30,2,39.52,37.151,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",longer_random,31,1,36.794,35.053,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",longer_random,31,2,37.124,31.553,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",near_bcrypt_limit,35,1,37.084,35.578,20196,97,True
+argon2id,Argon2id,"{""memory_cost"": 19456, ""time_cost"": 2, ""parallelism"": 1, ""hash_len"": 32, ""salt_len"": 16}",near_bcrypt_limit,35,2,40.987,39.308,20196,97,True
